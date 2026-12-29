@@ -1,0 +1,1 @@
+{"name":"miaowu-attachments","private":true,"type":"module","version":"3.0.0","engines":{"node":">=24.15"},"dependencies":{"sharp":"0.35.5","yauzl":"3.4.0"}}

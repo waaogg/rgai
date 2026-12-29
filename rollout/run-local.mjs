@@ -1,0 +1,36 @@
+// An isolated loopback instance. Separate guest, ticket and desk credentials, no mail worker.
+import {mkdtempSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {createServer} from 'node:net';
+import {randomBytes,createHash} from 'node:crypto';
+const portArg=process.argv.find(s=>s.startsWith('--port='));
+const available=port=>new Promise((resolve,reject)=>{
+ const server=createServer();
+ server.once('error',e=>e.code==='EADDRINUSE'?resolve(false):reject(e));
+ server.listen(port,'127.0.0.1',()=>server.close(()=>resolve(true)));
+});
+let port=portArg?Number(portArg.slice(7)):3791;
+if(!Number.isInteger(port)||port<1024||port>65535)throw Error('请指定 1024 到 65535 之间的本机端口。');
+if(!portArg&&!await available(port))port=3792;
+if(!await available(port))throw Error('本机端口已占用，可用 --port=3793 指定其他端口。');
+const origin='http://'+(port===3791?'127.0.0.1':'localhost')+':'+port;
+if(!process.argv.includes('--live'))process.argv.push('--live');
+await import('./build.mjs?preview='+port);
+delete process.env.LISTEN_FDS;
+delete process.env.TRIAL_PASS;
+delete process.env.TRIAL_SIGNING_KEY;
+delete process.env.RECEIVE_MAIL;
+process.env.RGAI_AI_ENABLED ??= process.env.OPENCODE_GO_API_KEY?.trim()?'1':'0';
+process.env.TEST_PORT=String(port);
+process.env.APP_ORIGIN=origin;
+process.env.VISITOR_KEY=randomBytes(32).toString('hex');
+process.env.INBOX_DIR=mkdtempSync(join(tmpdir(),'miaowu-local-'));
+process.env.INBOX_KEY=randomBytes(32).toString('hex');
+const desk=randomBytes(24).toString('base64url');
+process.env.DESK_HASH=createHash('sha256').update(desk).digest('hex');
+console.log('本机首页 '+origin+'/');
+console.log(process.env.RGAI_AI_ENABLED==='1'&&process.env.OPENCODE_GO_API_KEY?.trim()?'AI 咨询已配置 OpenCode Go · DeepSeek V4.1 Flash，仅发送虚构问题。':'当前为站内解答，未连接外部模型。');
+console.log('本机管理面板 '+origin+'/desk/ 账号 local，本次临时密码',desk);
+console.log('使用临时数据库，重启后切换新库。本地不启动收发信服务，请用虚构数据。');
+await import('../temp/local-'+port+'/server.mjs');

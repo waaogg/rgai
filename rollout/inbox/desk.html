@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>喵喵屋 · 管理面板</title><link rel="icon" href="/entry/mark.webp"><link rel="stylesheet" href="/desk/style.css">
+<link rel="stylesheet" href="/desk/attachments.css"><script src="/desk/attachments.js" defer></script><link rel="stylesheet" href="/desk/workbench.css"><script src="/desk/workbench.js" defer></script><link rel="stylesheet" href="/desk/calendar.css"><script src="/desk/calendar.js" defer></script><link rel="stylesheet" href="/desk/mail-admin.css"><script src="/desk/mail-admin.js" defer></script><script src="/desk/app.js" defer></script></head>
+<body>
+<header class="mast"><div class="shell"><div class="brand"><img alt="" src="/entry/mark.webp"><strong>喵喵屋</strong><span>管理面板</span></div>
+<nav id="nav" hidden aria-label="管理面板"><button id="inboxTab" aria-pressed="true">收件箱</button><button id="calendarTab" type="button" aria-pressed="false">预约日历</button><button id="cashSettings" type="button" hidden>收款码</button><button id="poolSettings" type="button" hidden aria-haspopup="dialog">Codex 卡池</button><button id="outlookPoolSettings" type="button" hidden aria-pressed="false" aria-controls="mailAudit">邮箱发卡</button><button id="mailTab" aria-pressed="false">邮箱提醒</button><button id="accountTab" aria-pressed="false" hidden>账号</button><button id="logout">退出</button></nav></div></header>
+<main class="shell">
+<section id="sign" hidden>
+<div class="scenery"><span>喵喵屋　/　内部接待</span><h1>管理面板</h1></div>
+<form id="loginForm">
+ <label for="username">账号</label><input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="32" placeholder="输入管理账号">
+ <label for="secret">密码</label><input type="password" required maxlength="128" autocomplete="current-password" placeholder="输入密码" id="secret" name="password">
+ <button class="primary" type="submit">登录管理面板</button>
+ <p>仅限授权人员使用，离开时请退出。</p>
+</form>
+<form id="initialForm" hidden>
+ <h2>设置个人密码</h2>
+ <p id="initialHint"></p>
+ <input type="text" name="username" id="initialName" autocomplete="username" hidden>
+ <label for="initialNext">新密码</label><input id="initialNext" type="password" required minlength="10" maxlength="128" autocomplete="new-password" placeholder="至少 10 个字符">
+ <label for="initialRepeat">再次输入</label><input id="initialRepeat" type="password" required minlength="10" maxlength="128" autocomplete="new-password" placeholder="确认新密码">
+ <button class="primary" type="submit">保存并进入</button>
+ <button id="initialExit" type="button">切换账号</button>
+</form>
+<p id="signError" role="alert"></p>
+</section>
+<section id="app" hidden>
+ <div class="top"><div><h1 id="pageName">安装咨询</h1><p id="heartbeat" role="status">正在同步…</p></div><div class="deskControls"><button type="button" id="notify" hidden aria-pressed="false" aria-describedby="notifyHelp">开启桌面提醒</button><button id="refresh">刷新</button></div></div>
+ <p id="notifyHelp" hidden>开启后请保持管理面板打开。桌面仅显示工单号，浏览器休眠时可能延迟。</p>
+ <div id="flash" role="alert" hidden></div>
+ <section id="mailAudit" hidden aria-label="邮箱发卡管理"></section>
+ <section id="profile" hidden>
+  <div class="card">
+   <h2>我的账号</h2>
+   <div class="accountIdentity"><b id="accountName"></b><span id="accountRole"></span></div>
+   <p id="accountEmail"></p>
+   <form id="passwordForm">
+    <h3>修改密码</h3>
+    <input type="text" name="username" autocomplete="username" id="passwordName" hidden>
+    <label for="passwordOld">当前密码</label><input id="passwordOld" type="password" required maxlength="128" autocomplete="current-password">
+    <label for="passwordNext">新密码</label><input id="passwordNext" type="password" required minlength="10" maxlength="128" placeholder="至少 10 个字符" autocomplete="new-password">
+    <label for="passwordRepeat">再次输入</label><input id="passwordRepeat" type="password" required minlength="10" maxlength="128" autocomplete="new-password">
+    <button class="primary" type="submit">更新密码</button>
+    <p>修改成功后，其他设备需要重新登录。</p>
+   </form>
+  </div>
+  <div class="card" id="membersCard" hidden>
+   <h2>接待账号</h2>
+   <p class="cardSub">两种角色都能接手工单、回复、发卡和安排预约。仅超级管理员可管理账号、邮箱、收款码和卡池。</p>
+   <div id="memberList"></div>
+   <form id="memberConfirm" hidden>
+    <label id="memberAction" for="memberPassword"></label>
+    <input id="memberPassword" type="password" required maxlength="128" autocomplete="current-password" placeholder="输入你的当前密码">
+    <div class="buttons"><button class="primary" type="submit">确认</button><button id="memberCancel" type="button">取消</button></div>
+   </form>
+  </div>
+ </section>
+ <div id="notice" hidden role="status"><b id="mailState"></b><button id="goSettings">查看设置 →</button></div>
+ <section id="threads" class="layout">
+  <aside id="queueColumn"><div class="head"><h2>会话队列</h2><select id="filter" aria-label="筛选咨询"><option value="open">待处理</option><option value="urgent">优先接待</option><option value="waiting">待接手</option><option value="claimed">待回复</option><option value="replied">已回复</option><option value="mine">我接待的</option><option value="myDue">我的待回复</option><option value="unread">我的未读</option><option value="late">超时待答</option><option value="mailReview">回信异常</option><option value="expiring">临近清理</option><option value="all">全部</option><option value="closed">已结束</option></select></div><div class="queueTags" id="fastQueue"><button type="button" data-scope="waiting">待接手 <b id="waitingCount">0</b></button><button type="button" data-scope="myDue">待我回 <b id="mineCount">0</b></button><button type="button" data-scope="late">超时 <b id="lateCount">0</b></button></div><button id="reviewQueue" type="button" hidden></button><div id="searchArea"><input type="search" id="searchTicket" placeholder="查称呼、单号、服务或问题" aria-label="查找工单" maxlength="80"></div><details id="orderReport">
+    <summary>套餐统计<span id="orderCounts"></span></summary>
+    <p id="orderSize"></p>
+    <div class="orderTable"><table aria-label="按服务统计工单与预约">
+     <thead><tr><th scope="col">服务</th><th scope="col">工单</th><th scope="col">预约中</th><th scope="col">完成</th><th scope="col">取消</th></tr></thead>
+     <tbody id="orderRows"></tbody>
+    </table></div>
+    <div class="orderFilters">
+     <select id="orderService" aria-label="按套餐筛选"><option value="">全部服务</option></select>
+     <select id="orderPhase" aria-label="按预约进度筛选"><option value="">全部进度</option><option value="ongoing">预约中</option><option value="requested">待安排</option><option value="proposed">待访客确认</option><option value="confirmed">已确认</option><option value="done">已完成</option><option value="cancelled">已取消</option><option value="other">无预约</option></select>
+    </div>
+   </details><button type="button" id="clearOrderFilter" hidden></button><div id="items"></div><div id="queuePager" class="head"><button type="button" id="prevTickets" aria-label="上一页">上一页</button><small id="queueInfo"></small><button type="button" id="nextTickets" aria-label="下一页">下一页</button></div></aside>
+  <article id="focus">
+    <div id="empty"><img src="/entry/wide.webp" alt=""><b>选择一张工单开始接待</b><p>首条站内回复会自动接手。也可以先点「我来接待」，再安排预约或发送收款码。</p></div>
+    <div id="conversation" hidden>
+     <div class="head roomHeader"><button type="button" id="toQueue">队列</button><div><h2 id="subject"></h2><p id="meta"></p></div><button type="button" id="toDetails">资料</button><button id="handover" hidden>转交</button><button id="take" class="primary">我来接待</button></div>
+     <button type="button" id="reviewMail" hidden></button>
+     <div id="cardDispatch" hidden>
+      <div><strong id="dispatchTitle"></strong><p id="dispatchHint" role="status"></p></div>
+      <button type="button" id="sendCard" class="primary" aria-describedby="dispatchTitle dispatchHint" disabled>一键发卡</button>
+     </div>
+     <div class="messagePane"><div id="messages" aria-live="polite" role="log"></div><button type="button" id="latestMessage" hidden>回到最新 ↓</button></div>
+     <div id="replyArea" hidden>
+      <div id="draftAlert" hidden role="status"><span id="draftWarning"></span><button type="button" id="useOther" hidden>查看新稿</button><button type="button" id="confirmDraft">已核对</button></div>
+      <div class="workTools" role="group" aria-label="回复工具">
+       <button type="button" id="assistReply"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M10 3c.8 6 2 7 8 8-6 .8-7.2 2-8 8-.8-6-2-7.2-8-8 6-1 7.2-2 8-8zM18 2v6m-3-3h6m-2 10v5m-2.5-2.5h5"/></svg>AI 帮我回</button>
+       <button type="button" id="chooseReply"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4V5zM7 8h10M7 13h6"/></svg>快捷回复</button>
+       <button type="button" id="cashMenu"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h-2zM21 14v4m-7 3h3m4 0h.1"/></svg>收款码</button>
+       <button type="button" id="startBooking"><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M8 15h5"/></svg>预约</button>
+       <button type="button" id="uuButton">UU 远程</button>
+       <button type="button" id="addNote"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8M9 15l1-4 9-9 3 3-9 9-4 1z"/></svg>内部备注</button>
+      </div>
+      <div id="quickReplies" class="chipBar" role="group" aria-label="常用回复"><button type="button" class="chip" id="confirmedReply" hidden>预约已确认</button></div>
+      <textarea id="reply" maxlength="1200" rows="2" aria-label="站内回复" placeholder="写下回复，或用 AI 帮我回。Ctrl + Enter 发送"></textarea>
+      <div id="deskPick"></div><div class="head replyFoot"><button id="closeCase">结束工单</button><small id="draftState" role="status"></small><small id="counter"></small><button id="sendReply" class="primary"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3 3l19 9L3 21l3-9-3-9m3 9h15"/></svg>发送</button></div>
+     </div>
+    </div>
+  </article>
+  <section id="customerPanel" hidden aria-label="客户与服务资料">
+    <div class="head detailHeader"><h2>服务资料</h2><button id="toChat" type="button">返回会话</button></div>
+    <div id="itemCover" hidden><img id="serviceArt" alt=""><strong id="serviceName"></strong></div>
+    <div class="cashPanel" id="cashPanel"></div>
+    <div id="customerName" hidden></div>
+     <div id="intakeView" hidden><h3>访客填写的信息</h3><dl id="intakeList"></dl></div>
+     <section id="bookingPanel" hidden aria-labelledby="bookingState">
+       <div class="head"><b id="bookingState"></b><button type="button" id="bookCalendar">预约日历</button></div><p id="bookSlot"></p>
+       <button id="bookLaunch" type="button" class="primary" hidden>主动预约</button>
+       <div id="bookActions" hidden>
+        <div class="quickRow"><span class="quickLabel">快捷时段</span><div id="bookQuickSlots" class="chipBar" role="group" aria-label="快捷预约时段"></div></div>
+        <div class="bookPair"><label>服务时间（北京）<input type="datetime-local" id="bookStart" step="60"></label><label>预计用时<select id="bookDuration"><option value="30">30 分钟</option><option value="60" selected>1 小时</option><option value="90">1.5 小时</option><option value="120">2 小时</option></select></label></div>
+        <p id="slotWarning" role="status" hidden></p>
+        <div class="buttons"><button id="bookAdjust" class="primary">发起邀约</button><button id="bookConfirm">确认预约</button><button id="bookComplete">完成服务</button><button id="bookCancel">取消预约</button></div>
+        <p class="bookHint" id="bookHint">按北京时间安排。发出邀约后由客户确认。双方已约好时，可直接确认并占用时段。</p>
+       </div>
+     </section>
+     <section id="orderPanel" hidden><div class="head"><h3>服务订单</h3><button type="button" id="recordOrder">登记订单</button></div><div id="orderItems"></div></section>
+     <details id="ticketEvents"><summary>工单进度</summary><ol id="timeline"></ol></details>
+    <section id="privatePanel"><div class="head"><h3>内部记录</h3><button type="button" id="noteHere">写备注</button></div>
+     <p class="workMuted">仅接待人员可见，不进客户对话、邮件或 AI。</p><div id="privateTrail"></div></section>
+  </section>
+ </section>
+ <section id="calendar" hidden aria-label="团队预约日历">
+  <div class="calBar">
+   <div class="calRange"><button id="calPrev" aria-label="上一页日期">‹</button><h2 id="calMonth" aria-live="polite"></h2><button id="calNext" aria-label="下一页日期">›</button><button id="calToday">今天</button></div>
+   <div class="calOptions">
+    <div class="calSwitch" role="group" aria-label="日历视图"><button type="button" id="calGridMode" aria-pressed="true">月</button><button type="button" id="calWeekMode" aria-pressed="false">周</button></div>
+    <input aria-label="定位日期" type="date" id="calDate" min="2000-01-01" max="2100-12-31">
+    <select id="calOwner" aria-label="按接待人筛选"><option value="">全部接待人</option><option value="my">只看我的</option><option value="free">未接手</option></select>
+    <select id="calFilter" aria-label="筛选预约"><option value="">全部状态</option><option value="active">进行中</option><option value="confirmed">已确认</option><option value="proposed">待客户确认</option><option value="requested">待安排</option><option value="done">已完成</option><option value="cancelled">已取消</option></select>
+    <button type="button" id="calAdd" class="primary">＋ 新建预约</button>
+   </div>
+  </div>
+  <div class="calLayout">
+   <div class="calPaper">
+    <div id="calSummary"></div>
+    <div class="calWeek" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+    <div id="calDays" aria-label="选择日期"></div>
+   </div>
+   <div class="calAgenda">
+    <div class="calTodayBanner"><div><p id="calSelected"></p><h2 id="calCount"></h2></div><div class="bjClock"><b id="calClock"></b><span>北京时间</span></div></div>
+    <div id="calAgenda" aria-live="polite"></div>
+    <div id="calWaiting" hidden><h3>还未确定日期</h3><div id="calFloating"></div></div>
+   </div>
+  </div>
+  <p class="calNote">所有时段均为北京时间。待安排和待客户确认的时段暂不占用，确认时会再次检查冲突。点排期可进入工单。</p>
+  <dialog id="calPicker" aria-labelledby="calPickerTitle">
+   <div class="head"><h2 id="calPickerTitle">选择要预约的工单</h2><button id="calPickerClose" aria-label="关闭选择工单">×</button></div>
+   <p id="calPickerTip"></p><input type="search" id="calFind" placeholder="搜索称呼、工单号或服务" aria-label="搜索可预约工单" maxlength="80">
+   <div id="calMatches"></div>
+  </dialog>
+ </section>
+ <section id="settings" hidden>
+  <div class="deliverySummary" role="status">
+   <div class="statusCard"><strong>发信状态</strong><span id="senderState" class="statusBadge"></span></div>
+   <div class="statusCard"><strong>收信状态</strong><span id="readerState" class="statusBadge"></span></div>
+  </div>
+  <div class="config">
+   <div class="card">
+    <div class="head"><h2><span class="stepNum">1</span>收发邮箱</h2><span id="mode"></span></div>
+    <div id="saved" hidden><div class="info"><div><span>发信通道</span><b id="senderSaved"></b></div><div><span>收件邮箱</span><b id="targetSaved"></b></div></div><div class="buttons"><button id="editMail">更换配置</button><button id="clearMail" class="danger">清除配置</button></div></div>
+    <details id="mailGuide" class="helpFold"><summary>查看邮件收发与回复规范</summary><p>经访客同意，新工单会把已填资料、对话和本次附件发到接待邮箱。直接回复同一封通知可以连续发送多条。请保留原主题和引用，客户有新留言后请回复最新通知。AI 自动审核并同步新写的原文。客户补充或正文有歧义时会自动复核。仅无法安全发布的回信需要在「回信异常」处理。请勿转发。</p></details>
+    <div id="brevoInboxCard" hidden>
+     <h3>Brevo 收信</h3>
+     <p id="brevoInboxInfo" role="status"></p>
+     <p id="brevoRouteHelp">在 ImprovMX 中将 support@waaogg.cn 转发到 support@reply.waaogg.cn，保留原有收件人。通过收信测试后，后续工单才使用新回复地址。</p>
+     <div class="buttons"><button type="button" id="inboxProbe">测试转发并启用</button><button type="button" id="stopInbox" hidden>恢复 163 收信</button></div>
+    </div>
+    <details id="relayTools" hidden>
+     <summary>单独更换发信通道</summary>
+     <p id="activeSender"></p>
+     <p>通道测试只向你的已验证接待邮箱发送确认码，不包含工单内容。确认前保留原通道。</p>
+     <form id="relayForm" autocomplete="off">
+      <label for="senderKind">发信服务</label>
+      <select id="senderKind">
+       <option value="netease">163 · 仅更新发信授权码</option>
+       <option value="resend">Resend · 域名发件</option>
+       <option value="brevo">Brevo · SMTP</option>
+       <option value="brevo_api">Brevo · HTTPS API</option>
+       <option value="qq">QQ 邮箱 · 独立发件</option>
+      </select>
+      <p id="senderGuide"></p>
+      <p id="senderLinks" hidden><a href="https://app.brevo.com/senders" target="_blank" rel="noopener noreferrer">核对发件人</a>　<a id="brevoKeyLink" target="_blank" rel="noopener noreferrer">查看密钥说明</a></p>
+      <div id="senderAddressRow" hidden><label for="senderAddress">发件邮箱</label><input id="senderAddress" type="email" maxlength="150" placeholder="已在发信服务中验证的邮箱"></div>
+      <div id="senderUserRow" hidden><label for="senderLogin">Brevo SMTP 登录名</label><input id="senderLogin" type="email" maxlength="150" autocomplete="off"></div>
+      <label id="senderAuthLabel" for="senderAuth">发信授权码</label>
+      <input type="password" id="senderAuth" autocomplete="new-password" required minlength="6" maxlength="180" placeholder="仅在此填写专用凭据">
+      <button class="primary" type="submit" id="trySender">测试新通道</button>
+     </form>
+     <button type="button" id="restoreSender" hidden>恢复原 163 发信设置</button>
+    </details>
+    <form id="configForm" autocomplete="off">
+     <label for="provider">发件服务</label>
+     <select id="provider"><option value="custom">其他 SMTP 服务</option><option value="brevo">Brevo（Sendinblue）</option><option value="qq">QQ 邮箱</option><option value="exmail">腾讯企业邮</option><option value="netease">网易 163</option><option value="mail126">网易 126</option><option value="sina">新浪邮箱</option><option value="gmail">Gmail</option></select>
+     <div id="brevoHint">
+      <div class="head"><b>想用站点域名发信？</b><button type="button" id="presetBrevo">填入 Brevo 参数</button></div>
+      <p>先到 <a href="https://app.brevo.com/senders" target="_blank" rel="noopener noreferrer">Brevo 发件人</a> 确认域名和地址可用，再从 <a href="https://app.brevo.com/settings/keys/smtp" target="_blank" rel="noopener noreferrer">SMTP 设置</a> 复制登录名并生成专用密钥。</p>
+      <p id="brevoNote">请先在服务商后台核对发件人。填入参数不会发信。</p>
+     </div>
+     <div id="customRelay">
+      <label for="relayHost">服务商的 SMTP 域名</label><input id="relayHost" maxlength="200" autocapitalize="none" spellcheck="false" placeholder="smtp.example.com">
+      <label for="relayPort">端口和加密方式</label><select id="relayPort"><option value="465">465 · SSL / TLS</option><option value="587">587 · STARTTLS</option><option value="2525">2525 · STARTTLS</option></select>
+     </div>
+     <div id="relayIdentity">
+      <label for="relayUser" id="userHint">SMTP 用户名（选填）</label><input id="relayUser" maxlength="150" autocapitalize="none" spellcheck="false" placeholder="留空时使用发件邮箱">
+     </div>
+     <label for="from">发件邮箱</label><input type="email" id="from" required maxlength="150" placeholder="发提醒的邮箱">
+     <label for="auth" id="authLabel">SMTP 授权码或专用密码</label><input type="password" autocomplete="new-password" id="auth" minlength="6" required maxlength="180" placeholder="请勿填写网页登录密码">
+     <p id="authHint">在发件邮箱设置中开启 SMTP，生成本服务专用的授权码。由服务器加密保存，保存后不再显示。</p>
+     <label for="to">客服收件邮箱</label><input type="email" id="to" multiple required maxlength="456" placeholder="多个地址用英文逗号分隔">
+     <p>最多三个地址。每次只发一封，各收件人以密送方式接收。请确认都是接待人员的邮箱。</p>
+     <div class="buttons"><button type="submit" class="primary">保存配置</button><button type="button" id="cancelEdit" hidden>取消</button></div>
+     <p>仅保存不会发信。更换邮箱会暂停旧配置，需要重新验证。</p>
+    </form>
+   </div>
+   <div class="stack">
+    <div class="card" id="verifyCard">
+     <h2><span class="stepNum">2</span><span id="verifyHeading">验证收件</span></h2><p id="pendingAddress" hidden></p><p id="verifyTip" role="status">保存配置后，可向上面的收件地址发送一封验证邮件。</p>
+     <p id="relayFeedback" role="status" hidden></p>
+     <button id="testMail" disabled>发送一封验证邮件</button>
+     <form id="verifyForm" hidden><label for="proof">邮件里的 6 位确认码</label><div class="buttons"><input id="proof" inputmode="numeric" maxlength="6" required pattern="[0-9]{6}" autocomplete="one-time-code" placeholder="15 分钟内有效"><button class="primary">确认收件</button></div><label id="bothRow" hidden><input id="both" type="checkbox">所有收件邮箱都已收到本次验证邮件</label></form>
+    </div>
+    <div class="card">
+     <h2><span class="stepNum">3</span>启用提醒</h2><p id="switchHelp">验证完成后才能启用。只通知新产生的事项。</p>
+     <button id="toggleMail" disabled>启用新咨询提醒</button>
+     <details class="helpFold"><summary>提醒合并与升级规则</summary><div class="note">首次提问和附件立即通知，20 秒内的连续文字补充会合并。优先接待请求 3 分钟无人接手会再提醒。接手 2 分钟未回复也会提醒。顾客在客服回复后继续发问会重新通知。</div></details>
+    </div>
+   </div>
+  </div>
+  <div class="card history"><div class="head"><h2>邮件回复</h2><small id="incomingStatus"></small></div><p class="cardSub">可连续回复。AI 自动审核，审核通过后直接同步到工单。改期或确认预约请在工作台操作。</p><div id="inboundRows"></div></div>
+  <div class="card history"><div class="head"><h2>最近的提醒</h2><small id="worker"></small></div><p class="cardSub">“邮件服务已接收”表示服务器已接收，未开启期间的记录不补发。</p><div id="jobs"></div></div>
+ </section>
+</section>
+</main>
+<dialog id="workDialog" aria-labelledby="workTitle">
+ <div class="head dlgHead"><h2 id="workTitle"></h2><button type="button" id="workClose" aria-label="关闭">×</button></div>
+ <div id="workBody"></div><p id="workError" role="alert" hidden></p>
+</dialog>
+</body></html>

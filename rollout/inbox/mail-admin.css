@@ -1,0 +1,104 @@
+/* The administrator view lives inside the normal desk navigation. */
+main.shell:has(#mailAudit:not([hidden])){width:min(94%,1160px);padding-top:23px}
+#app:has(#mailAudit:not([hidden])) :is(#notify,#notifyHelp){display:none}
+#app:has(#mailAudit:not([hidden])) .top{flex-wrap:nowrap;align-items:center;gap:8px}
+#app:has(#mailAudit:not([hidden])) h1{font-size:26px}
+#app:has(#mailAudit:not([hidden])) #heartbeat{font-size:13px;margin-top:4px;display:flex;gap:2px 14px;flex-wrap:wrap}
+#app:has(#mailAudit:not([hidden])) #heartbeat span{white-space:nowrap}
+#app:has(#mailAudit:not([hidden])) #refresh{min-width:70px}
+#mailAudit{font-variant-numeric:tabular-nums;margin-top:17px;font-size:14px;color:var(--pine)}
+#mailAudit :is(button,input){min-height:36px;padding:7px 13px;font-size:14px}
+.maBanner,.maActions,.maHead,.maSearch,.maRow,.maPages,.maCoverage{display:flex;align-items:center;gap:9px}
+.maBanner,.maHead,.maRow{justify-content:space-between}
+.maBanner{background:#113e33;color:white;gap:20px;padding:22px 26px;border-radius:16px}
+.maStats{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.maStats>div{display:grid;gap:4px;min-width:0}
+.maStats>div+div{padding-left:clamp(12px,2.2vw,34px);border-left:1px solid #ffffff32}
+.maStats span{font-size:13px;color:#d4e7df}
+.maStats b{font-size:30px;line-height:1.15;overflow-wrap:anywhere}
+.maBanner button{background:#f0f9f3;border-color:transparent;color:#124535}
+.maBanner #maPause{background:transparent;color:#ffdfad;border-color:#ffdfad75}
+.maBanner #maPause:hover:enabled{background:#f8e1af1c;border-color:#ffdfad}
+.maAlert{margin-top:12px;border-radius:10px;background:#fff4dc;border:1px solid #eedabe;color:#77430d;line-height:1.6;padding:11px 17px;overflow-wrap:anywhere}
+.maAlert:before{content:'!';display:inline-flex;align-items:center;justify-content:center;font:bold 13px Arial;border:1.5px solid currentColor;width:16px;height:16px;border-radius:50%;margin-right:9px}
+.maLayout,.maColumn{display:grid;align-items:start;gap:16px;min-width:0}
+.maLayout{margin-top:16px;grid-template-columns:minmax(0,1.72fr) minmax(310px,1fr)}
+.maColumn{grid-template-columns:minmax(0,1fr)}
+.maSheet{min-width:0;padding:19px 22px;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.maHead{margin-bottom:12px;flex-wrap:wrap;gap:6px}
+.maHead h2{font-size:17px;color:#123e34}
+.maHead small,.maNote,.maPages,.maCoverage{font-size:13px;color:var(--soft)}
+.maNote{margin-top:10px;line-height:1.7}
+.maSearch{gap:6px;min-width:0}
+#mailAudit .maSearch input{width:156px}
+#mailAudit .maSearch button{flex:none}
+#mailAudit .maSearch button[type=submit]{background:var(--leaf);border-color:var(--leaf);color:white}
+.maSheet table{border-collapse:collapse;width:100%;table-layout:fixed}
+.maSheet th,.maSheet td{padding:8px 12px;overflow-wrap:anywhere;text-align:right;border-bottom:1px solid var(--line-soft)}
+.maSheet th{font-size:13px;color:#466459;background:#f0f6f2;font-weight:500}
+.maSheet :is(th,td):first-child{text-align:left}
+.maSheet th:first-child{border-radius:7px 0 0 0}
+.maSheet th:last-child{border-radius:0 7px 0 0}
+.maOrders :is(th,td):first-child{width:40%}
+.maOrders td:first-child{font-weight:600}
+.maOrders[aria-busy=true]{opacity:.5}
+.maPages{margin-top:11px;min-height:22px}
+.maPages span{margin-right:auto}
+.maBlank{text-align:center;padding:21px 14px;background:var(--surface);border-radius:8px}
+.maCoverage{flex-wrap:wrap;gap:8px 18px;margin-bottom:14px}
+.maCoverage strong{font-size:16px;color:var(--pine);margin-left:2px}
+.maRow{min-height:32px;gap:10px}
+.maRow+.maRow{border-top:1px solid var(--line-soft)}
+.maRow b{font-weight:600}
+.maFlag b,.maPending b{color:#914613}
+.maRow.maFlag b:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#c67318;vertical-align:2px;margin-right:7px}
+#maConnection progress{display:block;height:7px;width:100%;background:var(--dim);border:0;accent-color:#277362;appearance:none;border-radius:4px;overflow:hidden;margin:3px 0 9px}
+#maConnection progress::-webkit-progress-bar{background:var(--dim)}
+#maConnection progress::-webkit-progress-value{background:#277362;border-radius:4px}
+.maSheet details{font-size:13px;color:var(--soft);border-top:1px solid var(--line-soft);margin-top:4px}
+.maSheet summary{color:var(--leaf);cursor:pointer;font-size:13px;font-weight:600;padding-top:10px}
+.maSheet details[open] summary{margin-bottom:7px}
+.maQuiet{line-height:1.7}
+.maConfirm{color:var(--pine);width:min(420px,94vw);padding:24px;border:none;border-radius:16px;box-shadow:var(--shadow)}
+.maConfirm::backdrop{background:#062b23aa}
+.maConfirm p{margin:12px 0}
+.maConfirm label{display:flex;align-items:flex-start;gap:8px;cursor:pointer}
+#mailAudit #holdAck{width:17px;height:17px;min-height:0;flex:none;accent-color:var(--leaf);margin:3px 0}
+.maConfirm .maActions{margin-top:20px;justify-content:flex-end}
+.maConfirm .maError{color:#8b321c}
+@media(max-width:940px){
+ .maLayout{grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr)}
+ .maBanner{padding:19px 20px}
+ .maSheet{padding:16px}
+ .maStats b{font-size:26px}
+ .maStats>div+div{padding-left:14px}
+ .maStats span{font-size:12px}
+ .maRecord .maHead{gap:10px}
+}
+@media(max-width:760px){
+ .maBanner{display:block}
+ .maBanner .maActions{border-top:1px solid #ffffff32;padding-top:13px;margin-top:15px}
+ .maLayout{grid-template-columns:minmax(0,1fr)}
+ .maColumn,.maLayout{gap:12px}
+ .maLayout{margin-top:12px}
+ .maBanner button{flex:1}
+ #app:has(#mailAudit:not([hidden])) #heartbeat{font-size:12px;max-width:230px}
+ #app:has(#mailAudit:not([hidden])) h1{font-size:23px}
+ #mailAudit .maSearch input{font-size:16px;flex:1;min-width:0}
+ .maSearch{flex:1 1 260px}
+ .maSheet td,.maSheet th{padding:8px}
+}
+@media(max-width:460px){
+ .maBanner,.maSheet{padding:15px}
+ .maStats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:15px}
+ .maStats>div:nth-child(odd){padding:0;border:0}
+ .maStats>div{gap:3px}
+ .maStats span{font-size:13px}
+ .maAlert{font-size:13px;padding:10px 12px}
+ .maHead small{font-size:12px}
+ .maSheet th,.maSheet td{font-size:13px;padding:8px 5px}
+ .maCoverage{font-size:12px;gap:4px 10px}
+ .maCoverage strong{font-size:14px}
+ #mailAudit button{font-size:13px;padding:8px 10px}
+ .maPages{gap:4px}
+}

@@ -1,0 +1,18 @@
+Miaowu local OCR · bundled components
+
+Tesseract.js 7.0.0 browser worker, https://github.com/naptha/tesseract.js
+See LICENSE-tesseract-js.txt and worker.min.js.LICENSE.txt for license notices.
+
+Tesseract.js-core 7.0.0 LSTM-only CPU builds,
+https://github.com/naptha/tesseract.js-core
+See LICENSE-tesseract-core.txt.
+
+Language data from @tesseract.js-data/eng and @tesseract.js-data/chi_sim
+(version 1.0.0, 4.0.0_best_int), https://github.com/naptha/tessdata.
+The trained data originate from the Tesseract OCR project; see Apache
+License 2.0 in LICENSE-tesseract-core.txt. The npm data wrappers declare
+MIT. The English data are unmodified. The Chinese trained data were
+recompressed after commenting out eight legacy configuration directives
+unsupported by the LSTM-only engine. The neural network is unchanged.
+See stage.cjs in the source distribution for the reproducible edit.
+

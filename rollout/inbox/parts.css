@@ -1,0 +1,37 @@
+:where(#miaSupport,#app,.mwPicture){--ma:var(--fg,#143c33);--ml:var(--line,#d4e2da);--ms:var(--low,#546c63);--mt:var(--box,#f1f6f3)}
+#miaSupport .mwUpload,#app .mwUpload{font:inherit;min-width:0;margin:5px 0 7px;text-align:left}
+.mwChooser,.mwPick,.mwSlot,.mwDownload,.mwViewerBar{display:flex;align-items:center;gap:8px;min-width:0}
+.mwChooser{flex-wrap:wrap}
+:is(#miaSupport,#app) button.mwPick{border:1px solid var(--ml);border-radius:10px;background:transparent;display:inline-flex;align-items:center;gap:5px;font-weight:500;line-height:1.4;font-size:14px;min-height:37px;padding:6px 11px;flex:none;height:auto;color:var(--ma);cursor:pointer}
+.mwPick svg,.mwDownload svg{height:18px;width:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mwSize{font-size:12px;line-height:1.35;color:var(--ms);margin-left:auto;white-space:nowrap}
+.mwTypeHelp{font-size:12px;color:var(--ms);margin-top:6px;line-height:1.55}
+.mwTypeHelp summary{cursor:pointer;width:fit-content}
+.mwHover{outline:2px dashed var(--ma);outline-offset:-3px}
+.mwStaged{max-height:140px;overflow:auto;margin-top:8px;overscroll-behavior:contain}
+.mwSlot{padding:3px 5px;min-height:42px;background:var(--mt);border-radius:9px;margin-bottom:4px}
+.mwSlot small,.mwDownload small{font-size:12px;white-space:nowrap;color:var(--ms)}
+.mwKind{font-size:10px;letter-spacing:.04em;color:var(--ms);width:34px;text-align:center}
+.mwName,.mwDownload span,.mwViewerBar span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1;font-size:13px}
+:is(#miaSupport,#app) button:is(.mwRemove,.mwThumb){border:0;background:transparent;color:var(--ma);border-radius:8px;margin:0;padding:0;width:34px;height:34px;min-height:34px;min-width:0;flex:none;font-size:21px;cursor:pointer;overflow:hidden}
+.mwThumb img{width:100%;height:100%;object-fit:cover;display:block}
+.mwSent{display:grid;gap:6px;width:min(280px,94%);max-width:100%;padding:4px 0 0;grid-template-columns:minmax(0,1fr)}
+.mwSentFile{border:1px solid var(--ml);border-radius:13px;overflow:hidden;background:var(--mt);max-width:100%}
+:is(#miaSupport,#app) button.mwPicButton{display:block;border:0;background:transparent;border-radius:0;min-height:86px;margin:0;padding:0;width:100%;cursor:zoom-in}
+.mwPicButton img{display:block;width:100%;max-height:190px;object-fit:contain}
+.mwDownload{padding:9px 11px;max-width:100%;text-decoration:none;color:var(--ma);font-size:13px}
+.mwDownload span{text-decoration:underline;text-underline-offset:3px}
+dialog.mwPicture{position:fixed;inset:0;border-radius:16px;width:fit-content;height:fit-content;max-width:95vw;max-height:94dvh;background:#092823;color:#fff8e3;margin:auto;overflow:auto;padding:0;border:1px solid #40625a;box-sizing:border-box}
+dialog.mwPicture::backdrop{background:#020e0de8}
+dialog.mwPicture>img{display:block;object-fit:contain;max-height:calc(92dvh - 62px);width:auto;max-width:94vw;margin:auto}
+.mwViewerBar{padding:8px 14px;min-width:min(310px,84vw);position:sticky;top:0;background:#092823;font:14px/1.5 sans-serif;max-width:94vw;box-sizing:border-box}
+.mwViewerBar span{width:0;flex:auto}
+.mwViewerBar a,.mwViewerBar button{flex:none;font:inherit;color:#ffebc5;border:0;background:transparent;cursor:pointer;min-height:36px;padding:7px 9px;display:inline-flex;align-items:center}
+@media(max-width:380px){:is(#miaSupport,#app) button.mwPick{padding:5px 7px}.mwChooser{gap:6px}.mwSize{font-size:11px}}
+.mwPayCard{display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:12px 14px;border:1px solid #c4dbcf;border-radius:15px;width:min(255px,100%);background:#fbfcfa;color:#174737;text-align:left;overflow-wrap:anywhere}
+.mwPayCard .mwPayTitle{font-size:15px;color:#114939}
+.mwPayCard .mwPayName{font-size:13px}
+#miaSupport #msLog .mwPayCard small,.mwPayCard small,.mwPayCard .mwPayOff{color:#48635a;font-size:12px}
+#miaSupport #msLog .mwPayCard .mwPayOff,.mwPayCard .mwPayOff{color:#855213}
+.mwPayCard .mwPayImage,#miaSupport .mwPayCard .mwPayImage{display:block;width:100%;background:white;max-width:100%;height:auto;overflow:hidden;padding:3px;border:1px solid #dce9e3;border-radius:10px;cursor:zoom-in}
+.mwPayCard .mwPayImage img,#miaSupport .mwPayCard .mwPayImage img{display:block;width:100%;height:clamp(148px,23dvh,222px);object-fit:contain;margin:0 auto;border-radius:0}

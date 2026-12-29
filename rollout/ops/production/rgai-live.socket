@@ -1,0 +1,8 @@
+[Unit]
+Description=RGAI website listener
+[Socket]
+ListenStream=/opt/1panel/apps/openresty/openresty/www/sites/rgai.waaogg.cn/rgai.sock
+SocketMode=0600
+RemoveOnStop=yes
+[Install]
+WantedBy=sockets.target

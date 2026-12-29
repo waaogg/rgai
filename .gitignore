@@ -1,0 +1,13 @@
+node_modules/
+rollout/dist/
+rollout/dist-live/
+temp/
+__pycache__/
+*.pyc
+*.sqlite*
+*.db
+.env
+.env.*
+!.env.example
+*.pem
+*.key

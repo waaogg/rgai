@@ -1,0 +1,34 @@
+[Unit]
+Description=RGAI web portal
+After=rgai-live.socket
+Requires=rgai-live.socket
+[Service]
+DynamicUser=yes
+User=rgai-live
+WorkingDirectory=/opt/rgai-live/current
+EnvironmentFile=/etc/rgai-live-db.env
+Environment=APP_ORIGIN=https://rgai.waaogg.cn
+StateDirectory=rgai-live
+StateDirectoryMode=0700
+EnvironmentFile=/etc/rgai-live-web.env
+ExecStart=/usr/local/bin/node /opt/rgai-live/current/server.mjs
+RestrictAddressFamilies=AF_UNIX
+Restart=on-failure
+RestartSec=4
+TimeoutStopSec=40s
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+NoNewPrivileges=true
+CapabilityBoundingSet=
+UMask=0077
+LimitCORE=0
+TasksMax=128
+MemoryHigh=384M
+MemoryMax=600M
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,141 @@
+/* Installation check. The dialog owns its own light/dark colors and scroll region. */
+#installCheck{--pc-bg:#163a32;--pc-ink:#fffaf0;--pc-weak:#c0d3ca;--pc-line:#d9efdc3b;--pc-mark:#fde3ae;--pc-chip:#284d40;--pc-card:#11302a;--pc-input:#102f29;--pc-btn:#fbedd0;--pc-dark:#15372d;--pc-alert:#ffd5ae;color-scheme:dark}
+:root[data-scene=dawn] #installCheck{--pc-bg:#fcfbf5;--pc-ink:#123931;--pc-weak:#45645b;--pc-line:#1f584e3d;--pc-mark:#754813;--pc-chip:#e7f1e9;--pc-card:#f3f7f2;--pc-input:#fffef9;--pc-btn:#175244;--pc-dark:#fffaef;--pc-alert:#933819;color-scheme:light}
+#installCheck{position:fixed;inset:0;margin:auto;padding:0;width:min(536px,calc(100vw - 22px));max-width:none;max-height:94vh;max-height:94dvh;border:1px solid var(--pc-line);color:var(--pc-ink);background:var(--pc-bg);box-shadow:0 18px 54px #0005,inset 0 0 0 1px #faf2d909;overflow:hidden;border-radius:24px;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;text-align:left}
+#installCheck::backdrop{background:#031713b0;backdrop-filter:blur(10px)}#installCheck[open]{display:flex;flex-direction:column}
+#installCheck:not([open]),#installCheck [hidden]{display:none!important}
+#installCheck *{box-sizing:border-box}
+#installCheck :where(h2,h3,p,fieldset,legend,dl,dt,dd){margin:0;padding:0;border:0;min-width:0}
+#installCheck :is(button,textarea,input,select){font:inherit;color:inherit;letter-spacing:0}
+#installCheck button{background:none;margin:0;padding:0;border:none;cursor:pointer;box-shadow:none;appearance:none;min-height:38px}
+#installCheck button:disabled{opacity:.6;cursor:default}
+#installCheck :focus-visible{outline:3px solid var(--pc-mark);outline-offset:3px}
+#installCheck :is(h2,[tabindex="-1"]):focus{outline:0}
+#installCheck .ic-top,#installCheck .ic-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+#installCheck .ic-top{font-size:14px;color:var(--pc-weak);padding:14px 16px 10px 22px;border-bottom:1px solid var(--pc-line)}
+#installCheck .ic-top b{font-weight:650;color:var(--pc-mark);padding-right:11px;border-right:1px solid var(--pc-line)}
+#installCheck .ic-top .ic-step{padding:2px 9px;border-radius:99px;background:var(--pc-chip);color:var(--pc-ink);font-size:12px;font-weight:550}
+#installCheck .ic-top button{display:grid;place-items:center;width:40px;margin-left:auto;font:normal 27px/1 system-ui;border-radius:50%}
+#installCheck .ic-top .ic-ask-now{width:40px;height:40px;min-height:40px;padding:0;background:transparent;color:var(--pc-mark)}
+#installCheck .ic-top .ic-ask-now:hover{background:var(--pc-chip)}
+#installCheck .ic-ask-now+button{margin-left:0}
+@media(max-width:425px){
+ #installCheck .ic-top .ic-step{flex:none;padding:2px 7px;font-variant-numeric:tabular-nums}
+}
+@media(max-width:355px){
+ #installCheck .ic-top:first-child{padding-inline:10px 5px;gap:5px;font-size:13px}
+ #installCheck .ic-top b{padding-right:6px}
+}
+#installCheck .ic-content{padding:20px 24px 10px;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin}
+#installCheck h2{color:var(--pc-ink);font-size:clamp(20px,4vw,25px);font-weight:650;line-height:1.38}
+#installCheck :is(legend,.ic-label,h3){font-weight:600;font-size:16px;display:block;margin-bottom:9px;color:var(--pc-ink)}
+#installCheck .ic-hint,#installCheck small{color:var(--pc-weak);font-size:13.5px;line-height:1.58;font-weight:400}
+#installCheck .ic-hint{margin:5px 0 11px}
+#installCheck fieldset,#installCheck .ic-section{margin:16px 0 4px}
+#installCheck .ic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#installCheck .ic-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+#installCheck .ic-grid.stack{grid-template-columns:1fr}
+#installCheck .ic-opt{display:flex;gap:8px;align-items:center;justify-content:center;min-height:48px;padding:10px 8px;font-size:15px;line-height:1.4;border:1px solid var(--pc-line);border-radius:13px;color:var(--pc-ink);background:transparent;cursor:pointer;transition:border-color .15s,background .15s}
+#installCheck .ic-opt.multi{justify-content:flex-start;padding:12px 11px;min-height:52px}
+#installCheck .ic-opt.selected{border-color:var(--pc-mark);color:var(--pc-mark);background:var(--pc-chip);box-shadow:inset 0 0 0 .5px var(--pc-mark);font-weight:600}
+#installCheck .ic-opt input{width:17px;height:17px;flex-shrink:0;margin:0;accent-color:var(--pc-mark);cursor:pointer}
+#installCheck .ic-opt input[type=radio]{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#installCheck .ic-opt:focus-within{outline:2px solid var(--pc-mark);outline-offset:2px}
+#installCheck .ic-opt.selected:not(.multi):before{content:'✓';font-size:.9em}
+#installCheck .ic-grid .span{grid-column:1/-1}
+#installCheck :is(select,textarea,input[type=text],input[type=date],input[type=time]){min-width:0;width:100%;max-width:100%;min-height:46px;background:var(--pc-input);color:var(--pc-ink);padding:10px 12px;border-radius:12px;border:1px solid var(--pc-line);font-size:16px;line-height:1.45}
+#installCheck textarea{display:block;resize:vertical}#installCheck ::placeholder{color:var(--pc-weak)}
+#installCheck details{color:var(--pc-weak);border-top:1px solid var(--pc-line);margin-top:14px;padding-top:8px}
+#installCheck summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:38px;padding:4px 0;margin:0;border:0;background:none;font-size:14.5px}
+#installCheck summary::-webkit-details-marker{display:none}
+#installCheck summary:after{content:'＋';font-size:18px;line-height:1;width:auto;height:auto;background:none;transform:none;flex:none}
+#installCheck details[open] summary:after{content:'－';transform:none}
+#installCheck .ic-callout{border-left:3px solid var(--pc-mark);background:var(--pc-chip);color:var(--pc-ink);padding:10px 14px;border-radius:0 12px 12px 0;font-size:14.5px;line-height:1.6;margin:11px 0}
+#installCheck .ic-callout.ic-auto{border-radius:12px;border:1px solid color-mix(in srgb,var(--pc-mark) 45%,transparent);border-left:3.5px solid var(--pc-mark)}
+#installCheck .ic-button{display:inline-flex;gap:6px;align-items:center;justify-content:center;color:var(--pc-mark);padding:9px 8px;border:1px solid var(--pc-line);border-radius:13px;min-height:46px;font-size:14.5px;font-weight:550;background:var(--pc-card)}
+#installCheck .ic-camera svg{width:20px;height:20px}
+#installCheck .ic-link{font-size:14px;color:var(--pc-mark);text-decoration:underline;text-underline-offset:4px;min-height:36px}
+#installCheck .ic-chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 4px}
+#installCheck .ic-chip{display:inline-flex;align-items:center;justify-content:center;padding:6px 13px;min-height:36px;border-radius:99px;border:1px solid var(--pc-line);background:var(--pc-card);color:var(--pc-mark);font-size:13.5px;font-weight:550}
+#installCheck .ic-chip-accent{border-color:var(--pc-mark);background:var(--pc-chip);font-weight:650}
+#installCheck .ic-chip-muted{color:var(--pc-weak)}
+#installCheck .ic-chip:hover{border-color:var(--pc-mark)}
+#installCheck .ic-device-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;border-radius:14px;background:var(--pc-card);border:1px solid var(--pc-line);margin:12px 0 6px}
+#installCheck .ic-device-bar>span{display:flex;flex-direction:column;min-width:0}
+#installCheck .ic-device-bar small{font-size:12px}
+#installCheck .ic-device-bar b{font-weight:600;font-size:14.5px;overflow-wrap:anywhere}
+#installCheck .ic-plan-card{margin:11px 0;padding:12px 14px;border-radius:14px;background:var(--pc-card);border:1px solid var(--pc-line)}
+#installCheck .ic-plan-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;flex-wrap:wrap}
+#installCheck .ic-plan-head b{font-size:14.5px;color:var(--pc-mark)}
+#installCheck .ic-plan-card p{font-size:13.5px;line-height:1.58;color:var(--pc-weak)}
+#installCheck .ic-plan-pills{display:grid;gap:6px;font-size:13.5px;color:var(--pc-weak)}
+#installCheck .ic-plan-pills b{color:var(--pc-mark)}
+#installCheck .ic-badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:99px;background:var(--pc-chip);color:var(--pc-mark);font-size:12px;font-weight:600}
+#installCheck .ic-tips{display:grid;gap:6px;margin:8px 0 12px;padding:10px 12px;border-radius:12px;background:var(--pc-card);border:1px solid var(--pc-line);font-size:13px;color:var(--pc-weak)}
+#installCheck .ic-tips span{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+#installCheck .ic-tips b{color:var(--pc-ink);font-weight:600;white-space:nowrap}
+#installCheck .ic-check{display:flex;gap:12px;align-items:flex-start;margin:16px 0 6px;padding:13px 14px;border-radius:15px;border:1.5px solid color-mix(in srgb,var(--pc-mark) 60%,var(--pc-line));background:var(--pc-card);cursor:pointer;transition:border-color .15s,background .15s}
+#installCheck .ic-check.checked{border-color:var(--pc-mark);background:var(--pc-chip);box-shadow:inset 0 0 0 .5px var(--pc-mark)}
+#installCheck .ic-check input{margin:2px 0 0;width:21px;height:21px;flex-shrink:0;accent-color:var(--pc-mark);cursor:pointer}
+#installCheck .ic-check-body{display:flex;flex-direction:column;gap:2px;min-width:0}
+#installCheck .ic-check-body strong{font-size:15px;font-weight:650;color:var(--pc-ink);line-height:1.4}
+#installCheck .ic-check.checked .ic-check-body strong{color:var(--pc-mark)}
+#installCheck .ic-check-body small{font-size:13px;color:var(--pc-weak);overflow-wrap:anywhere}
+#installCheck .ic-bottom{flex-shrink:0;padding:12px 24px max(16px,env(safe-area-inset-bottom));border-top:1px solid var(--pc-line);background:var(--pc-bg)}
+#installCheck .ic-primary,#installCheck .ic-back{min-height:48px;padding:10px 14px;border-radius:28px;font-size:16px}
+#installCheck .ic-primary{flex:2;font-weight:650;background:var(--pc-btn);color:var(--pc-dark)}
+#installCheck .ic-back{flex:1;color:var(--pc-weak);border:1px solid var(--pc-line)}
+#installCheck #icError:not(:empty){color:var(--pc-alert);font-size:14px;margin-bottom:8px;font-weight:500}
+#installCheck .ic-status{font-size:12.5px;text-align:center;color:var(--pc-weak);margin:7px auto 0}
+#installCheck .ic-summary-card{margin:12px 0 8px;padding:4px 14px;border-radius:15px;background:var(--pc-card);border:1px solid var(--pc-line)}
+#installCheck dl{display:grid;grid-template-columns:minmax(4.5em,auto) 1fr;gap:10px 16px;padding:10px 0;font-size:14.5px}
+#installCheck dt{color:var(--pc-weak)}#installCheck dd{text-align:right;overflow-wrap:anywhere;font-weight:500}
+#installCheck .ic-preview{position:relative;margin:10px auto;width:fit-content;max-width:100%;line-height:0}
+#installCheck canvas{display:block;max-width:100%;max-height:36vh;width:auto;height:auto;margin:auto;touch-action:none;cursor:crosshair;border-radius:6px}
+#installCheck .ic-opt:hover,#installCheck :is(.ic-button,.ic-back,.ic-check):hover{border-color:var(--pc-mark)}
+#installCheck .ic-spread{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#installCheck .ic-spread b{font-weight:600}
+#installCheck .ic-actionlist{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#installCheck .ic-option-title{font-weight:600;color:var(--pc-mark)}
+#installCheck .ic-upload{margin:15px 0}
+#installCheck .ic-muted{color:var(--pc-weak)}
+#installCheck .ic-steps{font-size:14px;line-height:1.6;margin:5px 0 14px}
+#installCheck .ic-direct{display:flex;gap:8px;align-items:center;margin-bottom:11px;line-height:1.4;color:var(--pc-weak);font-size:14px}
+#installCheck .ic-direct img{display:inline-block;width:24px;height:24px;object-fit:contain}
+#installCheck [data-group="jobs"] .ic-opt{font-weight:550}
+@media(max-width:540px){
+ #installCheck{width:calc(100vw - 18px);border-radius:20px}
+ #installCheck .ic-top{padding:11px 10px 8px 17px;font-size:13.5px;gap:8px}
+ #installCheck .ic-content{padding:16px 17px 8px}
+ #installCheck .ic-bottom{padding:11px 17px max(14px,env(safe-area-inset-bottom))}
+ #installCheck .ic-opt,#installCheck .ic-button{font-size:14.5px;padding:9px 6px;gap:6px}
+ #installCheck .ic-opt.multi{padding:10px 9px;min-height:50px}
+ #installCheck .ic-grid{gap:8px}
+ #installCheck .ic-check{padding:11px 12px}
+}
+@media(max-width:365px){
+ #installCheck .ic-content{padding:13px 12px 6px}#installCheck .ic-opt,#installCheck .ic-opt.multi{font-size:14px;padding:8px 5px}
+ #installCheck .ic-primary,#installCheck .ic-back{padding:9px 7px;font-size:15px}
+}
+@media(max-height:490px){
+ #installCheck{max-height:97vh;max-height:97dvh}
+ #installCheck .ic-top{padding:2px 10px 2px 16px}
+ #installCheck .ic-bottom{padding:7px 16px}#installCheck .ic-status{display:none}
+ #installCheck .ic-primary,#installCheck .ic-back{min-height:40px;padding:7px}
+}
+@media (max-height:555px) and (orientation:landscape) and (max-width:560px){
+ #versionFilm[open]{max-width:96vw;overflow-y:auto;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:6px 9px;padding:8px}
+ #versionFilm .fv-top{min-width:0;flex-wrap:wrap;align-items:start;margin-top:0;gap:4px;padding:0}
+ #versionFilm .fv-top #fv-chapters{display:flex;flex-wrap:wrap;gap:2px 6px;flex:1;padding:0;min-width:0}
+ #versionFilm .fv-top #fv-chapters button{font-size:12px;min-height:28px;padding:2px}
+ #versionFilm .fv-top .fv-close{order:-1;flex:none}
+ #versionFilm .fv-player video{max-width:100%}
+}
+
+#projects .ic-switch{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:14px auto 0;position:relative;z-index:2;line-height:1.5;font-size:13px;color:var(--soft,currentColor)}
+#projects .ic-switch span{opacity:.84}
+#projects .ic-switch .ic-other{font-size:13px;display:inline-flex;align-items:center;gap:4px;color:var(--accent,currentColor);min-height:32px;font-weight:550;text-decoration:underline;text-underline-offset:4px;text-decoration-color:color-mix(in srgb, currentColor 45%,transparent)}
+#projects .ic-switch .ic-other::after{content:"→"}
+footer .ic-logoff{font-size:14px;min-height:40px;color:inherit}
+@media(max-height:730px){#projects .ic-switch{margin-top:6px}}
+@media(max-width:355px){#projects .ic-switch,#projects .ic-switch .ic-other{font-size:12px;gap:7px}}
